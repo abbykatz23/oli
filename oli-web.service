@@ -5,9 +5,9 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-User=pi
-WorkingDirectory=%h/oli
-ExecStart=%h/.venv/bin/python3 %h/oli/web.py
+User=oli
+WorkingDirectory=/home/oli/oli
+ExecStart=/home/oli/.venv/bin/python3 /home/oli/oli/web.py
 Restart=on-failure
 RestartSec=5
 
