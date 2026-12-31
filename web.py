@@ -2,6 +2,7 @@
 """Tiny web UI to trigger a new artwork on the Inky display."""
 
 import subprocess
+import sys
 from pathlib import Path
 from flask import Flask, render_template_string, redirect, request, url_for
 
@@ -66,7 +67,7 @@ def refresh():
     global current
     if current is not None and current.poll() is None:
         return redirect(url_for("index", status="busy"))
-    current = subprocess.Popen(["/usr/bin/python3", str(SCRIPT)])
+    current = subprocess.Popen([sys.executable, str(SCRIPT)])
     return redirect(url_for("index", status="started"))
 
 if __name__ == "__main__":

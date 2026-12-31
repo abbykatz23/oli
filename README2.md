@@ -12,7 +12,7 @@ Displays a random public-domain artwork daily. Includes a simple Flask web UI fo
   - Correct driver: `from inky.inky_e640 import Inky`
   - ⚠️ Using `inky_uc8159` or `Inky7Colour` will silently fail with no display update — those are for the *older* board variant.
   - Resolution: 600×400
-- **Pi:** (fill in model — e.g. Pi 5 / Pi Zero WH)
+- **Pi:** Raspberry Pi Zero W v1.1 (single-core BCM2835, armv6) — must use **32-bit** Raspberry Pi OS Lite; it cannot run the 64-bit image
 - **Username set during imaging:** `oli` (or whatever you set — **this must match every path below**)
 
 ---
