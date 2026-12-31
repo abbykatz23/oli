@@ -17,6 +17,11 @@ DISPLAY_HEIGHT = 400
 IIIF_BASE      = "https://www.artic.edu/iiif/2"
 HEADERS        = {"User-Agent": "Mozilla/5.0 (compatible; InkyArtDisplay/1.0)"}
 
+# Archive records (e.g. "C. William Brubaker Papers") have no artwork photo; the
+# museum gives nearly all of them the same "Archival Collection" box icon instead.
+PLACEHOLDER_IMAGE_IDS = {"342b2214-04d5-de63-b577-55a08a618960"}
+EXCLUDED_TYPES        = {"Archives (groupings)"}
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s %(levelname)s %(message)s",
@@ -27,6 +32,14 @@ logging.basicConfig(
 )
 log = logging.getLogger(__name__)
 
+def is_displayable(artwork):
+    image_id = artwork.get("image_id")
+    return (
+        bool(image_id)
+        and image_id not in PLACEHOLDER_IMAGE_IDS
+        and artwork.get("artwork_type_title") not in EXCLUDED_TYPES
+    )
+
 def fetch_random_artwork(max_attempts=5):
     for attempt in range(max_attempts):
         try:
@@ -34,7 +47,7 @@ def fetch_random_artwork(max_attempts=5):
             url = (
                 f"https://api.artic.edu/api/v1/artworks"
                 f"?page={page}&limit=50"
-                f"&fields=id,image_id,title,artist_display"
+                f"&fields=id,image_id,title,artist_display,artwork_type_title"
                 f"&query[term][is_public_domain]=true"
             )
             resp = requests.get(url, timeout=15, headers=HEADERS)
@@ -43,7 +56,7 @@ def fetch_random_artwork(max_attempts=5):
 
             candidates = [
                 a for a in data.get("data", [])
-                if a.get("image_id")
+                if is_displayable(a)
             ]
 
             if candidates:
